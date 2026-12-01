@@ -12,11 +12,11 @@ test_that("model_names correct", {
 
 test_that("formulas correct", {
   expect_setequal(model_list$formulas,
-                  list(brms::bf(y ~ 1 + x1 + x2 + x1:x2 + (1 + x1 + x2 + x1:x2 | g1) + (1 + x2 | g2)),
-                       brms::bf(y ~ 1 + x1 + x2 + (1 + x1 + x2 | g1) + (1 + x2 | g2)),
-                       brms::bf(y ~ 1 + x1 + (1 + x1 | g1) + (1 | g2)),
-                       brms::bf(y ~ 1 + x2 + (1 + x2 | g1) + (1 + x2 | g2)),
-                       brms::bf(y ~ 1 + (1 | g1) + (1 | g2)))
+                  list(formula(y ~ 1 + x1 + x2 + x1:x2 + (1 + x1 + x2 + x1:x2 | g1) + (1 + x2 | g2)),
+                       formula(y ~ 1 + x1 + x2 + (1 + x1 + x2 | g1) + (1 + x2 | g2)),
+                       formula(y ~ 1 + x1 + (1 + x1 | g1) + (1 | g2)),
+                       formula(y ~ 1 + x2 + (1 + x2 | g1) + (1 + x2 | g2)),
+                       formula(y ~ 1 + (1 | g1) + (1 | g2)))
   )
 })
 

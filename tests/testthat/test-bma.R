@@ -2,7 +2,6 @@ data("penguins")
 penguins = penguins |> mutate(across(c("bill_len", "flipper_len"), ~ scale(.x, scale = FALSE, center = TRUE)))
 contrasts(penguins$island) = BayesianId:::contr_banova(3)
 contrasts(penguins$sex) = BayesianId:::contr_banova(2)
-head(penguins)
 
 test_that("BMA runs with lm", {
   lm_full = lm(body_mass ~ island + flipper_len,

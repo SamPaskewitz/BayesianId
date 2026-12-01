@@ -17,11 +17,6 @@
 #' @export
 #'
 submodels = function(formula){
-  # If the formula is a string, convert it to a brmsformula
-  if(is.character(formula)){
-    formula = brms::bf(formula)
-  }
-
   # Parse the model formula
   model_parts = parse_formula(formula)
   n_terms = length(model_parts$fixed)
@@ -71,7 +66,7 @@ submodels = function(formula){
     } else{
       rhs = paste(c(rhs_fixed, random_included[[i]]), collapse = " + ")
     }
-    formula_list[[i]] = brms::bf(paste(c(model_parts$lhs, rhs), collapse = " ~ "))
+    formula_list[[i]] = formula(paste(c(model_parts$lhs, rhs), collapse = " ~ "))
   }
 
   # Construct model names

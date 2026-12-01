@@ -49,8 +49,14 @@ summary.bma = function(obj, type = "term_probs", pretty = TRUE, max_models_shown
                      )
     row.names(tab) = obj$term_names
   } else if(type == "est"){
-    tab = rbind(coef(obj)[intersect(obj$coef_names, obj$term_names), c("mean", "sd", "2.5 %", "97.5 %")],
-                show_emmeans(obj, factors = obj$term_names[obj$is_factor]))
+    if(any(obj$is_factor) & any(obj$is_number)){
+      tab = rbind(coef(obj)[intersect(obj$coef_names, obj$term_names), c("mean", "sd", "2.5 %", "97.5 %")],
+                  show_emmeans(obj, factors = obj$term_names[obj$is_factor]))
+    } else if(!any(obj$is_number)){
+      tab = show_emmeans(obj, factors = obj$term_names)
+    } else{
+      tab = coef(obj)[, c("mean", "sd", "2.5 %", "97.5 %")]
+    }
   } else if(type == "dir_odds"){
     tab = dir_tests(obj, type = "odds")
   } else if(type == "dir_probs"){
@@ -98,7 +104,6 @@ summary.bma = function(obj, type = "term_probs", pretty = TRUE, max_models_shown
     }
   }
   # return output
-  cat("Reminder: all results are conditional on modeling assumptions.")
   return(tab)
 }
 

@@ -79,7 +79,9 @@ bma = function(full_model,
                 coef_names = get_coef_names(full_model),
                 term_names = model_info$term_names
                 )
-  output$is_factor = sapply(output$data, is.factor) | sapply(output$data, is.character)
+  data_minus_y = output$data[, output$term_names, drop = FALSE]
+  output$is_factor = sapply(data_minus_y, is.factor) | sapply(data_minus_y, is.character)
+  output$is_number = sapply(data_minus_y, is.numeric) | sapply(data_minus_y, is.integer)
   class(output) = "bma"
 
   return(output)
